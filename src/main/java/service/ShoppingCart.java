@@ -5,6 +5,8 @@ import model.Food;
 import model.constants.Colour;
 import model.constants.Discount;
 
+import static model.constants.Discount.REDDISCOUNT;
+
 public class ShoppingCart {
     private Food[] foods;
 
@@ -39,7 +41,7 @@ public class ShoppingCart {
     public double priceWithDiscount(){
 
         double price = 0;
-        double discount = 60;
+        double discount = REDDISCOUNT;
 
 
         for (int i = 0; i < foods.length; i++) {

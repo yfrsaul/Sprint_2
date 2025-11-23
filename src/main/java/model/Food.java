@@ -1,9 +1,9 @@
 package model;
 
     public abstract class Food {
-         private int amount;
-         private double price;
-         private boolean isVegetarian;
+         protected int amount;
+        protected double price;
+        protected boolean isVegetarian;
 
          public int getAmount() {
              return amount;

@@ -1,5 +1,7 @@
 package model;
 
 public interface Discountable {
-    double getDiscount();
+    static double getDiscount(String color) {
+        return 0;
+    };
 }

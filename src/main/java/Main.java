@@ -13,9 +13,13 @@ public class Main {
             Food[] foods = {meat, redApple, greenApple};
             ShoppingCart shoppingCart = new ShoppingCart(foods);
 
-            System.out.println("Сумма без скидки: " + shoppingCart.priceWithoutDiscount());
-            System.out.println("Сумма вегетарианских без скидки: " + shoppingCart.priceForVegetarianFood());
-            System.out.println("Сумма со скидкой: " + shoppingCart.priceWithDiscount());
+            double without = shoppingCart.priceWithoutDiscount();
+            double vegetarian = shoppingCart.priceForVegetarianFood();
+            double withDisc = shoppingCart.priceWithDiscount();
+
+            System.out.printf("Сумма без скидки: %f %n", without);
+            System.out.printf("Сумма вегетарианских продуктов: %f %n", vegetarian);
+            System.out.printf("Сумма со скидкой: %f %n", withDisc);
         }
 
     }

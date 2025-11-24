@@ -1,6 +1,6 @@
 package model;
 
-    public abstract class Food {
+    public abstract class Food implements Discountable {
          protected int amount;
         protected double price;
         protected boolean isVegetarian;
@@ -22,6 +22,9 @@ package model;
          this.price = price;
          this.isVegetarian = isVegetarian;
      }
-        public abstract String getColour();
+        @Override
+        public double getDiscount() {
+            return 0;
+        }
 }
 

@@ -5,7 +5,7 @@ import model.Food;
 import model.constants.Colour;
 import model.constants.Discount;
 
-import static model.constants.Discount.REDDISCOUNT;
+import static model.constants.Discount.RED_DISCOUNT;
 
 public class ShoppingCart {
     private Food[] foods;
@@ -13,25 +13,24 @@ public class ShoppingCart {
     public ShoppingCart(Food[] foods) {
         this.foods = foods;
     }
-    public double priceWithoutDiscount(){
+
+    public double priceWithoutDiscount() {
 
         double price = 0;
 
-        for (int i = 0; i < foods.length; i++) {
-            price = price + foods[i].getAmount() * foods[i].getPrice();
+        for (Food i : foods) {
+            price += i.getAmount() * i.getPrice();
         }
-
         return price;
     }
-
 
     public double priceForVegetarianFood(){
 
         double price = 0;
 
-        for (int i = 0; i < foods.length; i++) {
-            if(foods[i].isVegetarian()) {
-                price = price + foods[i].getAmount() * foods[i].getPrice();
+        for (Food i : foods) {
+            if(i.isVegetarian()) {
+                price += i.getAmount() * i.getPrice();
             }
         }
         return price;
@@ -41,11 +40,10 @@ public class ShoppingCart {
     public double priceWithDiscount(){
 
         double price = 0;
-        double discount = REDDISCOUNT;
 
-
-        for (int i = 0; i < foods.length; i++) {
-            price = price + foods[i].getAmount() * foods[i].getPrice() * (1 - discount / 100.0);
+        for (Food i : foods) {
+            double discount = i.getDiscount();
+            price += i.getAmount() * i.getPrice() * (1 - discount / 100.0);
         }
         return price;
     }
